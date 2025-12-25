@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tomvian</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+/* VIDEO NỀN */
+video{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:-2;
+}
+
+/* LỚP TỐI */
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.45);
+    z-index:-1;
+}
+
+/* PROFILE */
+.profile{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    padding:25px 35px;
+    border-radius:20px;
+    background:rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+}
+
+/* AVATAR */
+.profile img{
+    width:110px;
+    height:110px;
+    border-radius:50%;
+    border:3px solid white;
+    margin-bottom:12px;
+}
+
+.profile h1{
+    font-size:28px;
+}
+
+.profile p{
+    margin-top:6px;
+    opacity:0.85;
+    font-size:14px;
+}
+</style>
+</head>
+
+<body>
+</button>
+
+<script>
+function toggleSound(){
+    const v = document.getElementById("bgVideo");
+    v.muted = false;
+    v.play();
+}
+</script>
+
+<video id="bgVideo" autoplay muted loop playsinline>
+    <source src="bg.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<div class="profile">
+    <img src="avatar.png">
+    <h1>The dark 👑</h1>
+    <p>Huy Khôi · Nexus · Cipher</p>
+    <p>📍 Việt Nam / Biên Hòa</p>
+</div>
+<button onclick="batTieng()">🔊 Bật tiếng</button>
+
+<script>
+function batTieng(){
+    const video = document.getElementById("bgVideo");
+    video.muted = false;
+    video.play();
+}
+</script>
+
+</body>
+</html>
